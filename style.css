@@ -1,0 +1,178 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+body {
+  font-family: 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #f4f4f9, #e9ecef);
+  /* Elegant light gradient */
+  background-attachment: fixed;
+  background-size: cover;
+  text-align: center;
+  display: flex;
+  padding: 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  color: #333;
+  /* Default text color */
+  position: relative;
+  overflow-x: hidden;
+  perspective: 1000px;
+  /* For 3D effects */
+  min-height: 100vh;
+  /* Ensure the body covers the full height of the viewport */
+  transition: background-color 0.3s ease;
+  /* Smooth transition for background-color */
+}
+
+/* Adding Subtle Origami Background Stickers */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://wallpapercave.com/wp/wp2057992.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Make the image cover the entire screen */
+  background-position: center;
+  /* Center the image */
+  opacity: 0.1;
+  /* More subtle effect */
+  z-index: -1;
+  /* Behind everything */
+  filter: blur(2px);
+  /* Slight blur effect */
+  animation: floatStickers 8s infinite alternate ease-in-out;
+}
+
+h1 {
+  color: #fff;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  background: linear-gradient(90deg, #6a11cb 0%, #2575fc 100%);
+  padding: 1.2rem 2.5rem;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px rgba(106, 17, 203, 0.15);
+  letter-spacing: 2px;
+  margin-bottom: .3em;
+}
+
+h2 {
+  margin-top: 0px;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+
+
+.choice {
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 4px 16px rgba(37, 117, 252, 0.10);
+  padding: 1.2rem;
+  transition: box-shadow 0.3s, transform 0.2s;
+  cursor: pointer;
+}
+
+.choice:hover {
+  box-shadow: 0 8px 32px rgba(37, 117, 252, 0.18);
+  transform: translateY(-8px) scale(1.08);
+}
+
+.choice img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+
+.score-board {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 1.5rem;
+}
+
+
+.score {
+  background: linear-gradient(90deg, #f8ffae 0%, #43cea2 100%);
+  padding: 1.2rem 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(67, 206, 162, 0.10);
+  min-width: 120px;
+}
+
+
+.score p {
+  font-size: 1.6rem;
+  color: #222;
+  margin-bottom: 0.2rem;
+}
+
+.score p:last-child {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 0;
+}
+
+
+.message-container {
+  margin-top: 2rem;
+}
+
+
+#msg {
+  font-size: 1.3rem;
+  color: #333;
+  font-weight: bold;
+  border: 2px solid #43cea2;
+  border-radius: 12px;
+  padding: 1rem 2rem;
+  display: inline-block;
+  background: #f8ffae;
+  box-shadow: 0 2px 8px rgba(67, 206, 162, 0.08);
+  transition: background 0.3s, border 0.3s;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .choices {
+    gap: 1rem;
+  }
+
+  .choice img {
+    width: 70px;
+    height: 70px;
+  }
+
+  .score-board {
+    gap: 1.2rem;
+  }
+
+  .score {
+    padding: 0.7rem 1rem;
+    min-width: 80px;
+  }
+
+  #msg {
+    font-size: 1rem;
+    padding: 0.7rem 1rem;
+  }
+}
